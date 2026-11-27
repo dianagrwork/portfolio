@@ -45,9 +45,9 @@ nav .links a:hover{color:var(--ink)}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 /* hero */
 .hero{padding:clamp(40px,6vw,80px) 0 clamp(56px,7vw,96px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(44px,6.2vw,86px);font-weight:800;letter-spacing:-.035em;line-height:.98}
-.hero h1 .script{display:block;font-size:1.08em;line-height:1.15;margin-top:.04em}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(42px,5.2vw,76px);font-weight:800;letter-spacing:-.035em;line-height:.98}
+.hero h1 .script{display:block;font-size:.92em;line-height:1.15;margin-top:.04em}
 .hero p{margin:22px 0 30px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;color:var(--soft);font-size:15px;padding:0;list-style:none}
@@ -73,7 +73,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 /* projects */
 .proj{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:start;padding:clamp(40px,5vw,64px) 0;border-top:1px solid var(--line)}
 .proj:first-of-type{border-top:0}
-.proj .name{font-size:clamp(56px,7vw,92px);line-height:1}
+.proj .name{font-size:clamp(44px,4.6vw,66px);line-height:1.05;overflow-wrap:anywhere}
 .proj .kind{font-weight:600;margin:10px 0 6px}
 .proj .blurb{color:var(--soft);margin:0 0 20px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
@@ -221,7 +221,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="elsewhere">
       <a class="btn" href="https://www.upwork.com/freelancers/~0131b30d3496a58a62">Hire me on Upwork</a>
       <a class="btn" href="https://www.behance.net/dianagriaznova">Behance</a>
-      <a class="btn" href="https://drive.google.com/file/d/1Fo0KZQv52xdYkGR7Qu1JNKOf7xst2kGv/view?usp=sharing">PDF portfolio</a>
+      <a class="btn" href="https://drive.google.com/file/d/1sUM5Azual0Eb0uJMYI6nJq2j6V0Th2eW/view?usp=sharing">PDF portfolio</a>
     </div>
   </div>
 </div></section>
@@ -231,8 +231,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 {
 const P = [
-  {name:"pausa", kind:"Startup pitch deck", blurb:"A sleep app for students who never sleep. 22 slides, full visual redesign.",
-   pairs:[["pzb-06","pausa-06","Clip art out. Concept in."],["pzb-04","pausa-04","Random images, one story."],["pzb-11","pausa-11","Market size with presence."]]},
   {name:"nue", kind:"Beauty brand launch deck", blurb:"Baroque beauty, but make it affordable. 22 slides, full visual redesign.",
    pairs:[["nueb-12","nuea-12","A funnel that sells the event."],["nueb-06","nuea-06","A worksheet becomes a brand strategy."],["nueb-05","nuea-05","From spreadsheet to storytelling."]],
    quote:["The presentation turned out amazing… I’ll definitely be coming back for future projects!","Anastasia, brand launch deck"]},
@@ -241,7 +239,9 @@ const P = [
    quote:["You did an amazing job, understood exactly what I was looking for, and delivered everything so quickly.","Max, startup pitch deck"]},
   {name:"fuelband", kind:"Product repositioning concept", blurb:"What if FuelBand came back as jewelry? 15 slides, full visual redesign.",
    pairs:[["before-09","nike-11","Empty boxes become a launch plan."],["before-03","nike-02","A wall of text becomes a story."],["before-06","nike-06","From collage to collection."]],
-   note:"Concept work — not affiliated with Nike."}
+   note:"Concept work — not affiliated with Nike."},
+  {name:"pausa", kind:"Startup pitch deck", blurb:"A sleep app for students who never sleep. 22 slides, full visual redesign.",
+   pairs:[["pzb-06","pausa-06","Clip art out. Concept in."],["pzb-04","pausa-04","Random images, one story."],["pzb-11","pausa-11","Market size with presence."]]}
 ];
 const REEL = ["nue-13","nike-09","nuea-01","hsa-01","nike-08","nue-10","hsa-18","pausa-07","nue-15","nike-01","nue-07","hsa-04","pausa-17"];
 const src = n => "img/" + n + ".jpg";
@@ -281,7 +281,7 @@ box.addEventListener("click", e => { const b = e.target.closest("button[data-p]"
 document.querySelectorAll(".hero .cmp").forEach(el => cmp(el, el.dataset.b, el.dataset.a, el.dataset.alt));
 
 const reel = document.getElementById("reel");
-reel.innerHTML = REEL.map(n => `<figure><img src="${src(n)}" alt="Redesigned presentation slide" loading="lazy"></figure>`).join("");
+reel.innerHTML = REEL.map(n => `<figure><img src="${src(n)}" alt="Redesigned presentation slide"></figure>`).join("");
 const step = d => reel.scrollBy({left: d * Math.min(reel.clientWidth * .8, 540), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
 document.getElementById("prev").addEventListener("click", () => step(-1));
 document.getElementById("next").addEventListener("click", () => step(1));
